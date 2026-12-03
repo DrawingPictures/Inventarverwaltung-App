@@ -14,10 +14,9 @@ interface StatsData {
 
 interface InventoryEntry {
     id: number;
-    user: string;
     company: string;
     product: string;
-    sum: number;
+    price: number;
     date: string;
 }
 
@@ -95,20 +94,15 @@ export default function DashboardPage() {
                     companyMap.get(item.companyId) ??
                     (typeof item.company === 'string' ? item.company : '-');
 
-                const userName =
-                    item.user?.name ??
-                    item.user?.email ??
-                    item.createdBy?.name ??
-                    (typeof item.user === 'string' ? item.user : '-');
 
-                const qauntity = Number(item.sum ?? item.quantity ?? item.stock ?? 0);
+                const rawPrice = item.price ?? 0;
+                const parsedPrice = Number(rawPrice);
 
                 return {
                     id: item.id ?? idx + 1,
-                    user: userName,
                     company: companyName,
                     product: item.name ?? item.product ?? item.title ?? 'Unbekannt',
-                    sum: Number.isNaN(qauntity) ? 0 : qauntity,
+                    price: Number.isNaN(parsedPrice) ? 0 : parsedPrice,
                     date: formatDate(item.date ?? item.updatedAt ?? item.createdAt),
                 };
             });
@@ -185,10 +179,9 @@ export default function DashboardPage() {
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>User</th>
                                 <th>Company</th>
                                 <th>Product</th>
-                                <th>Sum</th>
+                                <th>Price</th>
                                 <th>Date</th>
                             </tr>
                         </thead>
@@ -209,10 +202,9 @@ export default function DashboardPage() {
                                 entries.map((row) => (
                                     <tr key={row.id}>
                                         <td>{row.id}</td>
-                                        <td>{row.user}</td>
                                         <td>{row.company}</td>
                                         <td>{row.product}</td>
-                                        <td>{row.sum}</td>
+                                        <td>{row.price}</td>
                                         <td>{row.date}</td>
                                     </tr>
                                 ))
