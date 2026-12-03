@@ -1,0 +1,153 @@
+/* app/dashboard/crud.module.css */
+
+.container {
+  padding: 24px;
+  color: #111827; /* Standard-Textfarbe für den Inhalt, falls global überschrieben */
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: #ffffff; /* Da der Dashboard-Hintergrund dunkel ist, bleibt der Titel weiß */
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.successMsg {
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: #dcfce7;
+  color: #166534;
+  border-radius: 4px;
+}
+
+.errorMsg {
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-radius: 4px;
+}
+
+.input {
+  border: 1px solid #d1d5db;
+  padding: 8px 12px;
+  border-radius: 4px;
+  flex: 1;
+  min-width: 150px;
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.buttonPrimary {
+  background-color: #2563eb;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.buttonPrimary:hover {
+  background-color: #1d4ed8;
+}
+
+.tableContainer {
+  width: 100%;
+  max-height: 400px;
+  overflow: auto;
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: white;
+}
+
+.th, .td {
+  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid #e5e7eb;
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.th:last-child, .td:last-child {
+  border-right: none;
+}
+
+.table tr:last-child .td {
+  border-bottom: none;
+}
+
+/* Wichtig: Feste dunkle Textfarbe für den Tabellenkopf, damit man ihn auf dem hellen Grau sieht */
+.th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f3f4f6;
+  color: #1f2937; 
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.td {
+  color: #374151;
+}
+
+.nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.buttonEdit {
+  background-color: #d97706;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.buttonDelete {
+  background-color: #dc2626;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.buttonSave {
+  background-color: #16a34a;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.buttonCancel {
+  background-color: #6b7280;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

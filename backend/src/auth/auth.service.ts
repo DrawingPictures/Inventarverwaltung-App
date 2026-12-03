@@ -59,7 +59,7 @@ export class AuthService {
     //Nr. 2: Prüfen ob User existiert und ob Passwort korrekt ist
     if(user && (await bcrypt.compare(password, user.password))) {
       //Nr. 3: JWT Token erstellen
-      const payload = {sub: user.id, email: user.email};
+      const payload = {sub: user.id, email: user.email, role: user.role};
       return {
         access_token: await this.jwtService.signAsync(payload),
       };

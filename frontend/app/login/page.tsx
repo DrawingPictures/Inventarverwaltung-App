@@ -47,11 +47,6 @@ export default function LoginPage() {
             //3. Erst jetzt sicher sein, dass es JSON ist, und parsen
             const data = await response.json();
 
-            // JWT Access Token im localStorage speichern
-            if(data.access_token) {
-                document.cookie = `token=${data.access_token}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
-            }
-
             //Erfolgreich eingeloggt -> wird zum Dashboard weitergeleitet
             router.push('/dashboard');
             router.refresh();
